@@ -1,0 +1,118 @@
+﻿@model ManagerBook.Models.Account
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+
+<style>
+    .login-container {
+        width: 100%;
+        max-width: 400px; /* Giới hạn độ rộng của form */
+        margin: 50px auto; /* Căn giữa form */
+        padding: 30px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        background-color: #fff;
+    }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+    /* Định dạng các group (nhãn + ô input) */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        /* Nhãn (Username, Password) */
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+    /* Ô input */
+    .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box; /* Quan trọng để padding không làm vỡ layout */
+    }
+
+    /* Nút bấm */
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+    /* Thông báo lỗi (nếu có) */
+    .text-danger {
+        color: #dc3545;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+    }
+
+        .checkbox-group input {
+            margin-right: 8px;
+        }
+</style>
+
+<div class="login-container">
+    <h2>@ViewBag.Title</h2>
+
+    @* Html.BeginForm("Login", "Account", FormMethod.Post)
+        - Gửi (POST) dữ liệu đến Action "Login"
+        - Trong Controller "Account"
+    *@
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { role = "form" }))
+    {
+        @* Token chống tấn công CSRF, rất quan trọng *@
+        @Html.AntiForgeryToken()
+
+        @* Hiển thị tóm tắt lỗi (nếu có) *@
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Username)
+            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Nhập tên đăng nhập" })
+            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Nhập mật khẩu" })
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Đăng nhập" class="btn-submit" />
+        </div>
+    }
+</div>
+
+@* Thêm các script (nếu cần) để validation hoạt động *@
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

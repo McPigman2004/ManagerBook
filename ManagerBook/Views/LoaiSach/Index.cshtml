@@ -1,0 +1,110 @@
+﻿@model IEnumerable<ManagerBook.Models.Category>
+@{
+    ViewBag.Title = "Danh sách Loại Sách";
+    Layout = "~/Views/Sach/Layout.cshtml";
+}
+
+<style>
+    .table-categories {
+        width: 100%;
+        border-collapse: collapse; /* Gộp viền */
+        margin-top: 20px;
+    }
+
+        .table-categories th, .table-categories td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .table-categories th {
+            background-color: #f2f2f2;
+            color: #333;
+            font-weight: 600;
+            width: 70%; /* Cho cột Tên rộng hơn */
+        }
+
+        /* Màu xen kẽ cho các hàng */
+        .table-categories tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .table-categories tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    /* CSS cho các nút chức năng */
+    .action-links a {
+        display: inline-block;
+        padding: 5px 10px;
+        margin-right: 5px;
+        border-radius: 4px;
+        text-decoration: none;
+        color: white;
+        font-size: 14px;
+    }
+
+    .btn-edit {
+        background-color: #007bff; /* Xanh dương */
+    }
+
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+
+    .btn-delete {
+        background-color: #dc3545; /* Đỏ */
+    }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+
+    .btn-create {
+        display: inline-block;
+        padding: 10px 15px;
+        background-color: #28a745; /* Xanh lá */
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+        .btn-create:hover {
+            background-color: #218838;
+        }
+</style>
+
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Thêm Loại Sách Mới", "Themloai", "Loaisach", null, new { @class = "btn-create" })
+</p>
+
+<table class="table-categories">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                Chức năng
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td class="action-links">
+                    @Html.ActionLink("Sửa", "Edit", "Loaisach", new { id = item.Id }, new { @class = "btn-edit" })
+                    @Html.ActionLink("Xóa", "Delete", "Loaisach", new { id = item.Id }, new { @class = "btn-delete" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

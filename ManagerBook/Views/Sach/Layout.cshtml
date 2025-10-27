@@ -1,0 +1,183 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+
+    <style>
+        /* CSS Reset cơ bản */
+        body, h1, h2, h3, h4, ul {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+        }
+
+        /* 1. HEADER (Đầu trang) */
+        .header {
+            background-color: #fff;
+            padding: 15px 30px;
+            border-bottom: 1px solid #ddd;
+            display: flex; /* Dùng flex để căn chỉnh */
+            justify-content: space-between; /* Đẩy 2 mục ra 2 bên */
+            align-items: center;
+        }
+
+        .header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .header .user-info {
+            font-size: 14px;
+        }
+        .header .user-info span {
+            margin-right: 15px;
+        }
+
+        /* 2. CONTAINER CHÍNH (Chứa Content và Sidebar) */
+        .main-container {
+            display: flex; /* <-- Đây là mấu chốt để chia layout */
+            max-width: 1400px;
+            margin: 20px auto; /* Căn giữa */
+        }
+
+        /* 3. VÙNG NỘI DUNG CHÍNH (*/
+        .content-area {
+            flex-grow: 1; /* <-- Cho phép nội dung tự co giãn */
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-right: 20px; /* Khoảng cách với sidebar */
+        }
+
+        /* 4. SIDEBAR (Bên phải) */
+        .sidebar-right {
+            width: 250px; /* <-- Cố định chiều rộng sidebar */
+            flex-shrink: 0; /* Không cho sidebar bị co lại */
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .sidebar-nav h3 {
+            font-size: 18px;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-nav h4 {
+            font-size: 16px;
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav ul {
+            list-style-type: none; /* Bỏ dấu chấm đầu dòng */
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav li a {
+            display: block;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: #007bff;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-nav li a:hover {
+            background-color: #f0f0f0;
+            color: #0056b3;
+        }
+
+        /* 5. FOOTER (Chân trang) */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: #888;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        @Html.ActionLink("Trang Quản Trị Sách", "Index", "Home", new { area = "" }, new { @class = "logo" })
+
+        <div class="user-info">
+            @if (Session["Username"] != null)
+            {
+                <span>Xin chào, <strong>@Session["Username"]</strong>!</span>
+                @Html.ActionLink("Đăng xuất", "Logout", "Account")
+            }
+            else
+            {
+                @Html.ActionLink("Đăng nhập", "Login", "Account")
+            }
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <main class="content-area">
+            @RenderBody()
+        </main>
+
+        <aside class="sidebar-right">
+            <nav class="sidebar-nav">
+                <h3>Menu Chức Năng</h3>
+
+                <h4>Loại sách</h4>
+                <ul>
+                    <li>
+                        @Html.ActionLink("Danh sách Loại sách", "Index", "Loaisach")
+                    </li>
+                    <li>
+                        @Html.ActionLink("Thêm Loại sách mới", "Themloai", "Loaisach")
+                    </li>
+                </ul>
+
+                <h4>Sách</h4>
+                <ul>
+                    <li>
+                        @Html.ActionLink("Danh sách Sách", "Index", "Sach")
+                    </li>
+                    <li>
+                        @Html.ActionLink("Thêm Sách mới", "themsach", "Sach")
+                    </li>
+                </ul>
+
+            </nav>
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        <p>&copy; @DateTime.Now.Year - ManagerBook Application</p>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+
